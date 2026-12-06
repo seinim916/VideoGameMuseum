@@ -1,0 +1,104 @@
+:root {
+  --bg: #111317;
+  --panel: #1b1e25;
+  --text: #e8e6e1;
+  --muted: #a5a29a;
+  --accent: #d9b45b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65;
+}
+
+/* Each game page sets its own accent color */
+body.city     { --accent: #e0a040; }
+body.swamp    { --accent: #8fbf5a; }
+body.survival { --accent: #e0605a; }
+
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+nav, main, header, footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 0.85rem;
+}
+
+header { text-align: center; padding-top: 24px; }
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.15;
+}
+
+h2 {
+  color: var(--accent);
+  border-bottom: 1px solid #343844;
+  padding-bottom: 6px;
+  margin-top: 40px;
+}
+
+.tagline { color: var(--muted); font-style: italic; margin-top: 0; }
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 6px solid #2b2f3a;
+  border-radius: 4px;
+}
+
+figure { margin: 24px 0; }
+figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 8px; }
+
+/* Home page exhibit cards */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid #343844;
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.card h2 { font-size: 1.25rem; margin: 14px 0 6px; border: 0; }
+.card span { color: var(--accent); font-weight: bold; }
+
+table { width: 100%; border-collapse: collapse; background: var(--panel); }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #343844; vertical-align: top; }
+th { color: var(--accent); width: 32%; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 40px;
+  padding-bottom: 30px;
+}
